@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔍 Test Responsividad - Menú Móvil</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #0A5C5C;
+            border-bottom: 3px solid #E63946;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #E63946;
+            margin-top: 30px;
+        }
+        .test-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #2D9E82;
+            border-radius: 4px;
+        }
+        .status-ok {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .status-check {
+            color: #0A5C5C;
+            font-weight: bold;
+        }
+        code {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 0.9em;
+        }
+        .device-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .device-card {
+            background: linear-gradient(135deg, #0A5C5C 0%, #073e3e 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .device-card h3 {
+            margin: 0 0 10px 0;
+            font-size: 18px;
+        }
+        .device-card p {
+            margin: 5px 0;
+            font-size: 0.9em;
+        }
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+        .checklist li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .checklist li:before {
+            content: "✓ ";
+            color: #28a745;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .table th, .table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        .table th {
+            background: #0A5C5C;
+            color: white;
+        }
+        .table tr:hover {
+            background: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Guía de Pruebas - Menú Responsivo</h1>
+        
+        <div class="test-item">
+            <p><strong>Objetivo:</strong> Verificar que el menú hamburguesa y los dropdowns funcionan perfectamente en todos los dispositivos.</p>
+        </div>
+
+        <h2>📱 Dispositivos para Probar</h2>
+        <div class="device-grid">
+            <div class="device-card">
+                <h3>📱 Móvil Pequeño</h3>
+                <p><strong>Ancho:</strong> 320px - 375px</p>
+                <p><strong>Ejemplos:</strong> iPhone SE</p>
+            </div>
+            <div class="device-card">
+                <h3>📱 Móvil Normal</h3>
+                <p><strong>Ancho:</strong> 376px - 480px</p>
+                <p><strong>Ejemplos:</strong> iPhone 12, Pixel 5</p>
+            </div>
+            <div class="device-card">
+                <h3>📱 Móvil Grande</h3>
+                <p><strong>Ancho:</strong> 481px - 767px</p>
+                <p><strong>Ejemplos:</strong> iPhone 12 Pro Max</p>
+            </div>
+            <div class="device-card">
+                <h3>📱 Tablet</h3>
+                <p><strong>Ancho:</strong> 768px+</p>
+                <p><strong>Ejemplos:</strong> iPad, Galaxy Tab</p>
+            </div>
+        </div>
+
+        <h2>✅ Pruebas Funcionales</h2>
+        
+        <h3>1. Menú Hamburguesa</h3>
+        <ul class="checklist">
+            <li>El botón hamburguesa es visible en pantallas ≤ 768px</li>
+            <li>Al hacer clic, el menú se abre suavemente</li>
+            <li>El hamburguesa pasa a estado "active" (animación X)</li>
+            <li>Al hacer clic nuevamente, el menú se cierra</li>
+            <li>El menú tiene máximo height y overflow hidden</li>
+            <li>El scroll de la página se bloquea al abrir menú</li>
+            <li>El menú no sale de la pantalla en móviles pequeños</li>
+        </ul>
+
+        <h3>2. Cierre Automático</h3>
+        <ul class="checklist">
+            <li>Menú se cierra al hacer clic en un link (excepto dropdowns)</li>
+            <li>Menú se cierra al hacer clic fuera</li>
+            <li>Menú se cierra al redimensionar ventana a > 768px</li>
+            <li>No hay lag o delay visible en el cierre</li>
+        </ul>
+
+        <h3>3. Dropdowns</h3>
+        <ul class="checklist">
+            <li>Dropdown "Tienda Fitness" se abre/cierra con click</li>
+            <li>Dropdown "Servicios" se abre/cierra con click</li>
+            <li>Dropdown "Conóceme" se abre/cierra con click</li>
+            <li>Dropdown "Blog" se abre/cierra con click</li>
+            <li>Dropdown "Apóyanos" se abre/cierra con click</li>
+            <li>Dropdown "Contacto" se abre/cierra con click</li>
+        </ul>
+
+        <h3>4. Submenús Anidados</h3>
+        <ul class="checklist">
+            <li>Tienda Fitness → Suplementación se abre/cierra</li>
+            <li>Blog → Tips y Consejos se abre/cierra</li>
+            <li>Los submenús tienen padding diferente (indentados)</li>
+            <li>Los submenús tienen fondo más oscuro</li>
+            <li>Máximo 3 niveles funciona correctamente</li>
+        </ul>
+
+        <h3>5. Estilos Visuales</h3>
+        <ul class="checklist">
+            <li>Hamburguesa es blanca en fondo oscuro (visible)</li>
+            <li>Menú tiene fondo verde oscuro (#0A5C5C)</li>
+            <li>Links tienen hover effect (fondo más claro)</li>
+            <li>Chevron (flecha) rota 180° cuando dropdown abierto</li>
+            <li>No hay parpadeos ni renderizado errático</li>
+            <li>Transiciones son fluidas (0.35s)</li>
+        </ul>
+
+        <h3>6. Rendimiento</h3>
+        <ul class="checklist">
+            <li>Menú abre sin lag en móviles viejos</li>
+            <li>Click en links es responsivo (< 100ms)</li>
+            <li>Redimensionar ventana no causa problemas</li>
+            <li>Scroll dentro del menú es fluido</li>
+        </ul>
+
+        <h2>🔧 Breakpoints Implementados</h2>
+        <table class="table">
+            <tr>
+                <th>Breakpoint</th>
+                <th>Rango</th>
+                <th>Cambios</th>
+            </tr>
+            <tr>
+                <td>@media (max-width: 768px)</td>
+                <td>0 - 768px</td>
+                <td>Menú hamburguesa, dropdowns clickeables</td>
+            </tr>
+            <tr>
+                <td>@media (max-width: 480px)</td>
+                <td>0 - 480px</td>
+                <td>Ajustes de tamaño, logo pequeño, tagline oculta</td>
+            </tr>
+            <tr>
+                <td>Desktop (default)</td>
+                <td>769px+</td>
+                <td>Menú horizontal, dropdowns hover, imagen visible</td>
+            </tr>
+        </table>
+
+        <h2>🐛 Común Bugs a Verificar</h2>
+        <div class="test-item">
+            <strong>❌ Bug 1:</strong> Menú no se cierra al hacer click en links
+            <br><span class="status-ok">✅ SOLUCIONADO:</span> Se implementó lógica de cierre automático
+        </div>
+
+        <div class="test-item">
+            <strong>❌ Bug 2:</strong> Dropdowns no funcionan en móvil
+            <br><span class="status-ok">✅ SOLUCIONADO:</span> Se implementó click handler separado
+        </div>
+
+        <div class="test-item">
+            <strong>❌ Bug 3:</strong> Menú no se cierra al click fuera
+            <br><span class="status-ok">✅ SOLUCIONADO:</span> Se agregó event listener en document
+        </div>
+
+        <div class="test-item">
+            <strong>❌ Bug 4:</strong> Z-index conflictos con header
+            <br><span class="status-ok">✅ SOLUCIONADO:</span> Hamburguesa z-index: 1001, navbar z-index: 999
+        </div>
+
+        <div class="test-item">
+            <strong>❌ Bug 5:</strong> Scroll bloqueado al cerrar menú
+            <br><span class="status-ok">✅ SOLUCIONADO:</span> Se maneja body.style.overflow dinámicamente
+        </div>
+
+        <h2>📋 Checklist Final</h2>
+        <div class="test-item">
+            <p><strong>Antes de publicar, verifica:</strong></p>
+            <ul class="checklist">
+                <li>Prueba en Chrome (Android)</li>
+                <li>Prueba en Safari (iOS)</li>
+                <li>Prueba en Firefox</li>
+                <li>Prueba en Samsung Internet</li>
+                <li>Todas las páginas carguen correctamente</li>
+                <li>No hay consola errors en DevTools</li>
+                <li>Performance es bueno (60fps)</li>
+                <li>Links externos abren correctamente</li>
+            </ul>
+        </div>
+
+        <div style="background: #d4edda; border: 1px solid #c3e6cb; padding: 15px; border-radius: 5px; margin-top: 30px;">
+            <h3 style="margin-top: 0; color: #155724;">✅ Estado: LISTO PARA PRODUCCIÓN</h3>
+            <p>Todas las correcciones han sido implementadas. El menú debería funcionar perfectamente en todos los dispositivos.</p>
+            <p><strong>Última actualización:</strong> 21 de enero de 2026</p>
+        </div>
+    </div>
+</body>
+</html>
